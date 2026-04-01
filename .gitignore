@@ -1,0 +1,9 @@
+node_modules/
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.webp
+uploads/*.heic
+uploads/_thumbs/
+dist/
+.env

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF5E8;
+  --color-maroon: #7B1C1C;
+  --color-maroon-light: #9B2626;
+  --color-maroon-deep: #5A1010;
+  --color-gold: #C9A540;
+  --color-gold-light: #E2C46B;
+  --color-gold-pale: #F5E8C0;
+  --font-serif:   'Playfair Display', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #FDF5E8;
+  font-family: var(--font-sans);
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Safe areas (iPhone notch / home indicator) ── */
+.pt-safe  { padding-top:    max(env(safe-area-inset-top),    0px); }
+.pb-safe  { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+.pl-safe  { padding-left:   max(env(safe-area-inset-left),   0px); }
+.pr-safe  { padding-right:  max(env(safe-area-inset-right),  0px); }
+
+/* ── Typography helpers ── */
+.font-serif   { font-family: var(--font-serif); }
+.font-display { font-family: var(--font-display); }
+
+/* ── Gold shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(90deg, #C9A540, #F5E8C0, #C9A540, #E2C46B, #C9A540);
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Float animation ── */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+.float-anim { animation: float 3.5s ease-in-out infinite; }
+
+/* ── Fade up ── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(14px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s ease forwards; }
+
+/* ── Pop in ── */
+@keyframes pop {
+  0%   { opacity:0; transform: scale(0.88); }
+  70%  { transform: scale(1.03); }
+  100% { opacity:1; transform: scale(1); }
+}
+.pop { animation: pop 0.3s ease forwards; }
+
+/* ── Slide up (bottom sheet / action bar) ── */
+.slide-up        { transform: translateY(110%); transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1); }
+.slide-up.open   { transform: translateY(0); }
+
+/* ── Upload zone ── */
+.upload-zone { border: 2.5px dashed #C9A540; transition: all 0.22s ease; }
+.upload-zone.drag-active {
+  border-color: #7B1C1C;
+  background: rgba(201,165,64,0.09) !important;
+}
+
+/* ── Photo card / select ── */
+.photo-card        { transition: transform 0.18s ease; }
+.photo-card:active { transform: scale(0.97); }
+.check-ring {
+  width:26px; height:26px; border-radius:50%;
+  border: 2.5px solid rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.28);
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.18s ease;
+  backdrop-filter: blur(4px);
+}
+.check-ring.on { background:#C9A540; border-color:#C9A540; }
+
+/* ── Skeleton loader ── */
+@keyframes skeleton {
+  0%   { background-position: -200px 0; }
+  100% { background-position:  200px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #F0E4CC 0%, #FAF0D8 50%, #F0E4CC 100%);
+  background-size: 400px 100%;
+  animation: skeleton 1.4s ease infinite;
+  border-radius: 12px;
+}
+
+/* ── Toast ── */
+@keyframes toastIn  { from { opacity:0; transform:translateY(16px) scale(0.95); } to { opacity:1; transform:none; } }
+@keyframes toastOut { from { opacity:1; } to { opacity:0; transform:translateY(8px) scale(0.95); } }
+.toast-in  { animation: toastIn  0.28s ease forwards; }
+.toast-out { animation: toastOut 0.24s ease forwards; }
+
+/* ── FAB ── */
+.fab {
+  width:64px; height:64px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg,#7B1C1C,#9B2626);
+  box-shadow: 0 6px 24px rgba(123,28,28,0.45), 0 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor:pointer; border:none;
+}
+.fab:active { transform:scale(0.93); box-shadow:0 3px 12px rgba(123,28,28,0.4); }
+
+/* ── Lightbox swipe hint ── */
+@keyframes swipeHint {
+  0%,100% { opacity:0; }
+  30%,70% { opacity:1; }
+  50%     { transform: translateX(-8px); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width:5px; }
+::-webkit-scrollbar-track { background:#FDF5E8; }
+::-webkit-scrollbar-thumb { background:#C9A540; border-radius:3px; }
